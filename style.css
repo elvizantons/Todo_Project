@@ -1,0 +1,359 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #16a34a;
+    --primary-dark: #15803d;
+    --primary-light: #dcfce7;
+    --background: #f0fdf4;
+    --white: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #dc2626;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 70px 20px;
+    color: var(--text);
+}
+
+
+/* =====================================
+   2. MAIN CONTAINER
+===================================== */
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(22, 163, 74, 0.10);
+}
+
+
+/* =====================================
+   3. HEADER SECTION
+===================================== */
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+header p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   4. TASK INPUT FORM
+===================================== */
+
+#form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+#text {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#text:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12);
+}
+
+#text::placeholder {
+    color: #9ca3af;
+}
+
+
+/* =====================================
+   5. ADD TASK BUTTON
+===================================== */
+
+#add-btn {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    padding: 15px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#add-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+#add-btn:active {
+    transform: scale(0.97);
+}
+
+
+/* =====================================
+   6. TASK COUNTER
+===================================== */
+
+#count {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+
+/* =====================================
+   7. TASK LIST
+===================================== */
+
+#list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+#list li:hover {
+    border-color: #86efac;
+    background: #f0fdf4;
+    transform: translateY(-2px);
+}
+
+/* Task text */
+
+#list li span {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =====================================
+   8. COMPLETED TASK STYLE
+===================================== */
+
+#list li.done {
+    background: var(--primary-light);
+    border-color: #bbf7d0;
+}
+
+#list li.done span {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+
+/* =====================================
+   9. TASK ACTION BUTTONS
+===================================== */
+
+#list li button {
+    border: none;
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Complete / Undo button */
+
+#list li button[data-action="toggle"] {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+#list li button[data-action="toggle"]:hover {
+    background: #bbf7d0;
+}
+
+/* Delete button */
+
+#list li button[data-action="delete"] {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+#list li button[data-action="delete"]:hover {
+    background: #fecaca;
+}
+
+
+/* =====================================
+   10. KEYBOARD ACCESSIBILITY
+===================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #86efac;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   11. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 12px;
+    }
+
+    .container {
+        padding: 25px 18px;
+        border-radius: 15px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    #form {
+        flex-direction: column;
+    }
+
+    #add-btn {
+        width: 100%;
+    }
+
+    #list li {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =====================================
+   12. SMALL SCREEN ADJUSTMENTS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    #list li {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    #list li button {
+        padding: 8px;
+        font-size: 11px;
+    }
+}
+/* STEP 6: FILTERS AND CLEAR COMPLETED */
+
+.task-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: #e5e7eb;
+    color: #333;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.filter-btn:hover {
+    background: #d1d5db;
+}
+
+.filter-btn.active {
+    background: #16a34a;
+    color: white;
+}
+
+#clear-completed {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#clear-completed:hover {
+    background: #fecaca;
+}
+
+@media (max-width: 480px) {
+    .task-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filters {
+        justify-content: space-between;
+    }
+
+    .filter-btn {
+        flex: 1;
+    }
+}
